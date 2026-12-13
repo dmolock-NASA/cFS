@@ -80,6 +80,7 @@ SET(SPACECRAFT_ID 0x42)
 # of the CFE core executable on every target.  These can be used to amend
 # or override parts of the CFE core on a mission-specific basis.
 #list(APPEND MISSION_CORE_MODULES mymodule)
+list(APPEND MISSION_CORE_MODULES ta)
 
 # The "MISSION_GLOBAL_APPLIST" is a set of apps/libs that will be built
 # for every defined target.  These are built as dynamic modules
@@ -125,6 +126,8 @@ SET(MISSION_CPUNAMES cpu1)
 # (the images on this configuration are much larger)
 if (NOT SIMULATION STREQUAL "i686-rtems5")
     list(APPEND MISSION_CPUNAMES cpu2)
+    list(APPEND MISSION_CPUNAMES cpu3)
+    list(APPEND MISSION_CPUNAMES cpu4)
 endif ()
 
 # The "cpu1" is a contrived example of a main processor, running
@@ -142,9 +145,26 @@ SET(cpu2_PROCESSORID 2)
 SET(cpu2_APPLIST ci_lab to_lab sch_lab)
 SET(cpu2_SYSTEM mips32r2-poky-linux)
 
+# The "cpu3" is a contrived example of a main processor, running
+# all the CFS apps.  RISCV-64 is selected as the platform
+# to line up with expectations of next-gen flight hardware.
+SET(cpu3_PROCESSORID 3)
+SET(cpu3_APPLIST ci_lab to_lab sch_lab)
+SET(cpu3_SYSTEM riscv64-poky-linux)
+
+# The "cpu4" is a contrived example of a helper system,
+# using a big-endian processor by default.  This emulates
+# a heterogeneous deployment where a big- and little-
+# endian processor must work together in the same system.
+SET(cpu4_PROCESSORID 4)
+SET(cpu4_APPLIST ci_lab to_lab sch_lab)
+SET(cpu4_SYSTEM mips32r2-poky-linux)
+
 # the EDS build always uses runtime mids, so in this configuration
 # we can save a lot of resources by sharing the same platform config
 if (CFE_EDS_ENABLED)
    set(cpu1_PLATFORM default)
    set(cpu2_PLATFORM default)
+   set(cpu3_PLATFORM default)
+   set(cpu4_PLATFORM default)
 endif (CFE_EDS_ENABLED)

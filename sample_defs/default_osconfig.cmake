@@ -36,3 +36,6 @@ set(OSAL_CONFIG_DEBUG_PRINTF TRUE)
 
 # The maximum number of mutexes to support
 set(OSAL_CONFIG_MAX_MUTEXES 40)
+
+# The maximum number of CPUs supported.
+set(OSAL_CONFIG_MAX_CPUS 8)

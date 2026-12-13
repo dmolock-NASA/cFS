@@ -15,6 +15,8 @@ CONFIG_NAMES += pc686_rtems5 gr712_rtems5
 CONFIG_NAMES += rpi_vxworks7 rpi_linux
 CONFIG_NAMES += qemu_yocto_linux
 CONFIG_NAMES += osal edslib
+CONFIG_NAMES += rpi_qnx rpi_qnx_eds
+CONFIG_NAMES += amd64_qnx amd64_qnx_eds
 
 # The CFS config names is a subset of the CONFIG_NAMES which use CFS
 # Being in this list means the standard set of CFS options are applied
@@ -33,6 +35,10 @@ O_rpi_linux = build-rpi_linux
 O_qemu_yocto_linux = build-qemu_yocto_linux
 O_osal = build-osal
 O_edslib = build-edslib
+O_rpi_qnx = build-rpi_qnx
+O_amd64_qnx = build-amd64_qnx
+O_rpi_qnx_eds = build-rpi_qnx_eds
+O_amd64_qnx_eds = build-amd64_qnx_eds
 
 # Define the ARCH used for each target group
 # this is required for everything listed in CFS_CONFIG_NAMES
@@ -43,13 +49,18 @@ ARCH_gr712_rtems5 = leon3-gaisler-rtems5
 ARCH_rpi_vxworks7 = arm-rpi-vxworks7
 ARCH_rpi_linux = arm-rpi-linux
 ARCH_qemu_yocto_linux = riscv64-poky-linux
+ARCH_rpi_qnx = aarch64le-qnx-gnu
+ARCH_amd64_qnx = x86_64-qnx-gnu
+ARCH_rpi_qnx_eds = aarch64le-qnx-gnu
+ARCH_amd64_qnx_eds = x86_64-qnx-gnu
 
 # Define extra prep options for each target group
 
 ##############
 # Native build (traditional standard development config)
 ##############
-PREP_OPTS_native_std += -DENABLE_UNIT_TESTS=TRUE
+#PREP_OPTS_native_std += -DENABLE_UNIT_TESTS=TRUE
+PREP_OPTS_native_std += -DENABLE_UNIT_TESTS=FALSE
 PREP_OPTS_native_std += -DSIMULATION=$(ARCH)
 PREP_OPTS_native_std += -DCFE_EDS_ENABLED=OFF
 PREP_OPTS_native_std += -DMISSIONCONFIG=sample
@@ -93,6 +104,39 @@ PREP_OPTS_rpi_linux    += -DSIMULATION=$(ARCH)
 PREP_OPTS_rpi_linux    += -DMISSIONCONFIG=sample
 PREP_OPTS_rpi_linux    += -DCMAKE_BUILD_TYPE=release
 PLATFORM_rpi_linux     =  default_cpu1
+
+##############
+# QNX builds
+##############
+PREP_OPTS_rpi_qnx += -DENABLE_UNIT_TESTS=FALSE
+PREP_OPTS_rpi_qnx += -DSIMULATION=$(ARCH)
+PREP_OPTS_rpi_qnx += -DCFE_EDS_ENABLED=OFF
+PREP_OPTS_rpi_qnx += -DMISSIONCONFIG=sample
+PREP_OPTS_rpi_qnx += -DCMAKE_BUILD_TYPE=debug
+PLATFORM_rpi_qnx  =  default_cpu1
+PREP_OPTS_amd64_qnx += -DENABLE_UNIT_TESTS=TRUE
+PREP_OPTS_amd64_qnx += -DSIMULATION=$(ARCH)
+PREP_OPTS_amd64_qnx += -DCFE_EDS_ENABLED=OFF
+PREP_OPTS_amd64_qnx += -DMISSIONCONFIG=sample
+PREP_OPTS_amd64_qnx += -DCMAKE_BUILD_TYPE=release
+PLATFORM_amd64_qnx  =  default_cpu1
+
+PREP_OPTS_rpi_qnx_eds += -DENABLE_UNIT_TESTS=TRUE
+PREP_OPTS_rpi_qnx_eds += -DSIMULATION=$(ARCH)
+PREP_OPTS_rpi_qnx_eds += -DCFE_EDS_ENABLED=ON
+PREP_OPTS_rpi_qnx_eds += -DEDSLIB_PYTHON_BUILD_STANDALONE_MODULE=ON
+PREP_OPTS_rpi_qnx_eds += -DCFE_MISSIONLIB_PYTHON_BUILD_STANDALONE_MODULE=ON
+PREP_OPTS_rpi_qnx_eds += -DMISSIONCONFIG=sample
+PREP_OPTS_rpi_qnx_eds += -DCMAKE_BUILD_TYPE=debug
+PLATFORM_rpi_qnx_eds  =  default_cpu1
+PREP_OPTS_amd64_qnx_eds += -DENABLE_UNIT_TESTS=TRUE
+PREP_OPTS_amd64_qnx_eds += -DSIMULATION=$(ARCH)
+PREP_OPTS_amd64_qnx_eds += -DCFE_EDS_ENABLED=ON
+PREP_OPTS_amd64_qnx_eds += -DEDSLIB_PYTHON_BUILD_STANDALONE_MODULE=ON
+PREP_OPTS_amd64_qnx_eds += -DCFE_MISSIONLIB_PYTHON_BUILD_STANDALONE_MODULE=ON
+PREP_OPTS_amd64_qnx_eds += -DMISSIONCONFIG=sample
+PREP_OPTS_amd64_qnx_eds += -DCMAKE_BUILD_TYPE=release
+PLATFORM_amd64_qnx_eds  =  default_cpu1
 
 ##############
 # Flight-like build (embedded yocto linux targets)

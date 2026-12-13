@@ -81,4 +81,4 @@ set(OSAL_CONFIG_INCLUDE_DNS TRUE)
 # Limits:
 #   Must be an integer greater than 0. 
 #
-set(OSAL_CONFIG_MAX_CPUS 64)
+set(OSAL_CONFIG_MAX_CPUS 8)

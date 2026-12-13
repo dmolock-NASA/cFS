@@ -73,6 +73,9 @@ TO_LAB_Subs_t TO_LAB_Subs =
         {CFE_SB_MSGID_WRAP_VALUE(CFE_ES_APP_TLM_MID),         {0, 0}, 1},
         {CFE_SB_MSGID_WRAP_VALUE(CFE_ES_MEMSTATS_TLM_MID),    {0, 0}, 1},
 
+        {CFE_SB_MSGID_WRAP_VALUE(CFE_TA_HK_TLM_MID),          {0, 0}, 1},
+        {CFE_SB_MSGID_WRAP_VALUE(CFE_TA_AFFINITY_TLM_MID),    {0, 0}, 1},
+
         /* Other CFS apps */
         {CFE_SB_MSGID_WRAP_VALUE(SAMPLE_APP_HK_TLM_MID), {0, 0}, 1},
         {CFE_SB_MSGID_WRAP_VALUE(CF_HK_TLM_MID),         {0, 0}, 1},

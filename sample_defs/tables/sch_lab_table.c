@@ -56,6 +56,7 @@ SCH_LAB_ScheduleTable_t SCH_TBL_Structure =
     .TickRate = 10,
     .Config   = {
         {CFE_SB_MSGID_WRAP_VALUE(CFE_ES_SEND_HK_MID),     40, 0}, /* every 4.0 seconds */
+        {CFE_SB_MSGID_WRAP_VALUE(CFE_TA_SEND_HK_MID),     41, 0}, /* every 4.1 seconds */
         {CFE_SB_MSGID_WRAP_VALUE(CFE_EVS_SEND_HK_MID),    42, 0}, /* every 4.2 seconds */
         {CFE_SB_MSGID_WRAP_VALUE(CFE_TIME_SEND_HK_MID),   44, 0}, /* every 4.4 seconds */
         {CFE_SB_MSGID_WRAP_VALUE(CFE_SB_SEND_HK_MID),     46, 0}, /* every 4.6 seconds */
